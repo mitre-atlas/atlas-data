@@ -8879,6 +8879,12 @@ mitigations:
       as supporting context rather than authoritative evidence of execution.
 
 
+      When evaluating an allowed action, distinguish the admission verdict, the observed
+      execution, and the observed external effect. An action may be permitted and reported
+      as executed while leaving the target unchanged (an authorized no-op). Record an
+      unobserved external effect as an observed outcome of unknown rather than successful.
+
+
       Monitor individual events and patterns over time for anomalous access, unauthorized
       changes, unusual usage, and unexpected model behavior or external actions. Correlate
       findings with related operational activity to guide investigation and response.
