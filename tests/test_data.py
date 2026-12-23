@@ -1,4 +1,4 @@
-"""Publication checks for authored maturity in the current release.
+"""Publication checks for authored maturity and tactic consistency.
 
 Set ATLAS_DATA_FILE to validate a different exported dataset.
 """
@@ -49,6 +49,20 @@ def assert_minimum(technique_id, minimum, evidence):
         f"{technique.id} — {technique.name}: stored maturity "
         f"{technique.maturity.value} is below required {minimum.value}. "
         f"Evidence: {evidence}. Dataset: {DATA_FILE}"
+    )
+
+
+@pytest.mark.parametrize("rel", relationships(AtlasRelationshipType.EMPLOYS))
+def test_case_study_tactic_matches_technique(rel):
+    allowed = {
+        link.target
+        for link in EXPORT.relationships.get(rel.target, {}).get(
+            AtlasRelationshipType.ACHIEVES, []
+        )
+    }
+    assert rel.tactic in allowed, (
+        f"{rel.source}, step {rel.step_id}: {rel.target} does not achieve "
+        f"{rel.tactic}. Allowed tactics: {sorted(allowed)}. Dataset: {DATA_FILE}"
     )
 
 
