@@ -333,8 +333,11 @@ and `software used` worksheets.
 Generate ATLAS Navigator layers:
 
 ```bash
-uv run generate-navigator-layers -i dist/ATLAS-latest.yaml
+uv run generate-navigator-layers
 ```
+
+The default input is `dist/ATLAS-latest.yaml`. Use `-i` to select a specific
+file, including a legacy ATLAS YAML file.
 
 Output: layer files in `dist/` by default. Generated layers target ATT&CK Navigator
 5.3.2, layer format 4.5, and the custom `atlas-atlas` domain used by the ATLAS Navigator.

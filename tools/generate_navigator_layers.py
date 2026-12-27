@@ -358,8 +358,8 @@ def main() -> None:
         "-i",
         type=Path,
         dest="atlas_data_filepath",
-        default="./dist/ATLAS.yaml",
-        help="Path to ATLAS YAML file",
+        default=Path("dist/ATLAS-latest.yaml"),
+        help="Input YAML (default: %(default)s)",
     )
     parser.add_argument(
         "-o",
