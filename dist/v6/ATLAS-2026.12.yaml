@@ -1621,12 +1621,12 @@ techniques:
       allowing adversaries to access otherwise inaccessible networks.'
     references: []
     created-date: '2026-01-30'
-    modified-date: '2026-05-27'
+    modified-date: '2026-12-28'
     platforms:
     - Cyber
     attack-reference:
-      id: T1204
-      url: https://attack.mitre.org/techniques/T1204/
+      id: T1204.001
+      url: https://attack.mitre.org/techniques/T1204/001/
     id: AML.T0011.003
     maturity: Demonstrated
     uuid: 386bf4df-e7c7-54da-a297-fec4ffd5e1a8
@@ -4609,9 +4609,12 @@ techniques:
       engage in typosquatting, or use hallucinated entities ([Discover LLM Hallucinations](/techniques/AML.T0062)).'
     references: []
     created-date: '2025-04-16'
-    modified-date: '2026-05-27'
+    modified-date: '2026-12-28'
     platforms:
     - Cyber
+    attack-reference:
+      id: T1608
+      url: https://attack.mitre.org/techniques/T1608/
     id: AML.T0079
     maturity: Realized
     uuid: fc992978-dd6d-58dc-861f-c3429a75e3ee
@@ -8517,7 +8520,10 @@ mitigations:
       dependencies should be scanned for known vulnerabilities.'
     references: []
     created-date: '2023-04-12'
-    modified-date: '2026-08-31'
+    modified-date: '2026-12-28'
+    attack-reference:
+      id: M1016
+      url: https://attack.mitre.org/mitigations/M1016/
     lifecycle-phases:
     - Data Preparation
     - AI Model Engineering
